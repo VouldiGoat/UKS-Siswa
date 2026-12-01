@@ -6,5 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Siswa extends Model
 {
-    //
+    protected $table = 'siswa';
+
+    protected $fillable = [
+        'nama',
+        'kelas',
+        'jurusan',
+        'jenis_kelamin',
+        'no_hp',
+    ];
+
+    public function kunjungan()
+    {
+        return $this->hasMany(Kunjungan::class, 'siswa_id');
+    }
 }

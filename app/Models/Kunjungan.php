@@ -6,5 +6,23 @@ use Illuminate\Database\Eloquent\Model;
 
 class Kunjungan extends Model
 {
-    //
+    protected $table = 'kunjungan';
+
+    protected $fillable = [
+        'siswa_id',
+        'obat_id',
+        'tanggal_kunjungan',
+        'keluhan',
+        'jumlah_obat',
+    ];
+
+    public function siswa()
+    {
+        return $this->belongsTo(Siswa::class, 'siswa_id');
+    }
+
+    public function obat()
+    {
+        return $this->belongsTo(Obat::class, 'obat_id');
+    }
 }

@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('obats', function (Blueprint $table) {
             $table->id();
+            $table->string('nama_obat', 100);
+            $table->string('kategori', 100);
+            $table->unsignedInteger('jumlah_stok')->default(0);
+            $table->string('satuan', 30);
+            $table->date('tanggal_kadaluarsa')->nullable();
             $table->timestamps();
         });
     }

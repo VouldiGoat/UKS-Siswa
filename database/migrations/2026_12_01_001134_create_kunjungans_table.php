@@ -9,13 +9,30 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
+
     public function up(): void
     {
-        Schema::create('kunjungans', function (Blueprint $table) {
+        Schema::create('kunjungan', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('siswa_id')
+                ->constrained('siswa')
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
+
+            $table->foreignId('obat_id')
+                ->constrained('obat')
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
+
+            $table->date('tanggal_kunjungan');
+            $table->text('keluhan');
+            $table->unsignedInteger('jumlah_obat');
+
             $table->timestamps();
         });
     }
+
 
     /**
      * Reverse the migrations.
