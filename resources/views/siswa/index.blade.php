@@ -5,19 +5,11 @@
 
 @section('content')
 
-<div class="card">
+{{-- Pencarian dan tombol tambah --}}
 
-    <div class="toolbar">
-        <h3>Daftar Siswa</h3>
+<div class="toolbar">
 
-        <a href="{{ route('siswa.create') }}" class="btn btn-primary">
-            + Tambah Siswa
-        </a>
-    </div>
-
-    <!-- Pencarian -->
     <form action="{{ route('siswa.index') }}" method="GET" class="search-form">
-
         <input
             type="text"
             name="search"
@@ -26,21 +18,33 @@
             value="{{ request('search') }}"
         >
 
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn">
             Cari
         </button>
-
-        <a href="{{ route('siswa.index') }}" class="btn btn-secondary">
-            Reset
-        </a>
-
     </form>
 
-    <!-- Tabel Siswa -->
+    <div class="toolbar-actions">
+        <a href="{{ route('export.siswa.pdf') }}" class="btn btn-pdf">
+            Export PDF
+        </a>
+
+        <a href="{{ route('export.siswa.excel') }}" class="btn btn-excel">
+            Export Excel
+        </a>
+
+        <a href="{{ route('siswa.create') }}" class="btn">
+            + Tambah Siswa
+        </a>
+    </div>
+
+</div>
+
+
+{{-- Tabel data siswa --}}
+<div class="card">
+
     <div class="table-container">
-
         <table class="table">
-
             <thead>
                 <tr>
                     <th>No</th>
@@ -54,31 +58,20 @@
             </thead>
 
             <tbody>
-
                 @forelse ($siswas as $siswa)
-
                     <tr>
-                        <td>
-                            {{ $siswas->firstItem() + $loop->index }}
-                        </td>
-
+                        <td>{{ $siswas->firstItem() + $loop->index }}</td>
                         <td>{{ $siswa->nama }}</td>
-
                         <td>{{ $siswa->kelas }}</td>
-
-                        <td>{{ $siswa->jurusan ?? '-' }}</td>
-
-                        <td>{{ $siswa->jenis_kelamin ?? '-' }}</td>
-
+                        <td>{{ $siswa->jurusan }}</td>
+                        <td>{{ $siswa->jenis_kelamin }}</td>
                         <td>{{ $siswa->no_hp ?? '-' }}</td>
 
                         <td>
                             <div class="action-buttons">
 
-                                <a
-                                    href="{{ route('siswa.edit', $siswa->id) }}"
-                                    class="btn btn-warning"
-                                >
+                                <a href="{{ route('siswa.edit', $siswa->id) }}"
+                                   class="btn">
                                     Edit
                                 </a>
 
@@ -87,40 +80,29 @@
                                     method="POST"
                                     onsubmit="return confirm('Yakin ingin menghapus siswa ini?')"
                                 >
-
                                     @csrf
                                     @method('DELETE')
 
-                                    <button type="submit" class="btn btn-danger">
+                                    <button type="submit" class="btn">
                                         Hapus
                                     </button>
-
                                 </form>
 
                             </div>
                         </td>
                     </tr>
-
                 @empty
-
                     <tr>
                         <td colspan="7" style="text-align: center;">
-                            Data siswa belum tersedia.
+                            Belum ada data siswa.
                         </td>
                     </tr>
-
                 @endforelse
-
             </tbody>
-
         </table>
-
     </div>
 
-    <!-- Pagination -->
-    <div class="pagination">
-        {{ $siswas->links() }}
-    </div>
+    {{ $siswas->links() }}
 
 </div>
 

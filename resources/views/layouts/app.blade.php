@@ -13,7 +13,7 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-brand">
-            UKS PPLG
+            UKS
         </div>
 
         <div class="nav-menu">

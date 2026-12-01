@@ -5,7 +5,9 @@
 
 @section('content')
 
+
 <div class="toolbar">
+
     <form action="{{ route('obat.index') }}" method="GET" class="search-form">
         <input
             type="text"
@@ -15,13 +17,27 @@
             value="{{ request('search') }}"
         >
 
-        <button type="submit" class="btn">Cari</button>
+        <button type="submit" class="btn">
+            Cari
+        </button>
     </form>
 
-    <a href="{{ route('obat.create') }}" class="btn">
-        + Tambah Obat
-    </a>
+    <div class="toolbar-actions">
+        <a href="{{ route('export.obat.pdf') }}" class="btn btn-pdf">
+            Export PDF
+        </a>
+
+        <a href="{{ route('export.obat.excel') }}" class="btn btn-excel">
+            Export Excel
+        </a>
+
+        <a href="{{ route('obat.create') }}" class="btn">
+            + Tambah Obat
+        </a>
+    </div>
+
 </div>
+
 
 <div class="card">
     <div class="table-container">
