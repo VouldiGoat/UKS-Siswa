@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Obat extends Model
 {
-    protected $table = 'obats';
+    protected $table = 'obat';
 
     protected $fillable = [
         'nama_obat',
@@ -16,8 +16,17 @@ class Obat extends Model
         'tanggal_kadaluarsa',
     ];
 
+    protected $casts = [
+        'jumlah_stok' => 'integer',
+        'tanggal_kadaluarsa' => 'date',
+    ];
+
     public function kunjungan()
     {
-        return $this->hasMany(Kunjungan::class, 'obat_id');
+        return $this->hasMany(
+            Kunjungan::class,
+            'obat_id',
+            'id'
+        );
     }
 }

@@ -18,6 +18,10 @@ class Siswa extends Model
 
     public function kunjungan()
     {
-        return $this->hasMany(Kunjungan::class, 'siswa_id');
+        return $this->hasMany(
+            Kunjungan::class,
+            'siswa_id',
+            'id'
+        );
     }
 }
